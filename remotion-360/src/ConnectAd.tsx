@@ -49,11 +49,11 @@ export const ConnectAd: React.FC = () => {
       <CutFlash />
       {t < T.s8 - 0.1 && <Captions />}
       {/* Audio: narración original intacta + música (CC BY 3.0) + efectos */}
-      <Audio src={staticFile("audio/narracion.wav")} volume={1} />
+      <Audio src={staticFile("audio/narracion.wav")} volume={1.26} />
       <Audio
         src={staticFile("audio/musica.wav")}
         volume={(fr) =>
-          interpolate(fr / FPS, [0, 0.6, 44.9, 45.6, TOTAL_SECONDS], [0.0, 0.16, 0.16, 0.3, 0.3], {
+          interpolate(fr / FPS, [0, 0.6, 44.9, 45.6, TOTAL_SECONDS], [0.0, 0.1, 0.1, 0.22, 0.22], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           })

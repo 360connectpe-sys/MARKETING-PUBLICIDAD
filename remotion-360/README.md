@@ -22,7 +22,7 @@ computadora borra la línea `Config.setBrowserExecutable(...)` y Remotion usará
 | Colores y zonas seguras | `src/theme.ts` |
 | Escenas 1 a 8 | `src/scenes/S1Hook.tsx` … `S8Close.tsx` |
 | Efectos de sonido (momento y volumen) | `src/components/Sfx.tsx` |
-| Volumen de la música | `src/ConnectAd.tsx` |
+| Volumen de la voz (1,26) y de la música (0,10) | `src/ConnectAd.tsx` |
 | Fotos de las placas | `public/img/cut-*.png` (fotos originales; solo se quitó el fondo celeste) |
 
 ## Escenas
