@@ -10,7 +10,8 @@ npm run studio   # editar y previsualizar
 npm run render   # exporta out/360-connect-pe-promo-diciembre.mp4
 ```
 
-`remotion.config.ts` usa el Chromium local del entorno donde se hizo. En otra computadora borra la
+`remotion.config.ts` usa el Chromium local del entorno donde se hizo, con el renderizador SwiftShader
+(con "swangle" algunas capas grandes salían en blanco). En otra computadora borra la
 línea `Config.setBrowserExecutable(...)`.
 
 ## Tiempos (sincronizados con la narración de 56,83 s)
