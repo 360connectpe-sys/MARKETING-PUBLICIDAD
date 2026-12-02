@@ -31,12 +31,19 @@ export const S9Close: React.FC = () => {
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <PremiumBg seed="s9" drift={t * 6} />
       <BrandLockup x={510} y={250} w={360} at={48.02} />
-      <Card at={48.15} top={350} h={200}>
-        <div style={{ position: "absolute", left: 50, top: 28, fontFamily: DISPLAY, fontWeight: 900, fontSize: 46, color: "#fff" }}>PÁGINA WEB</div>
-        <div style={{ position: "absolute", left: 50, top: 96, fontFamily: BODY, fontWeight: 700, fontSize: 32, color: C.cyan }}>+ Dominio + Hosting</div>
-        <div style={{ position: "absolute", right: 40, top: 30, fontFamily: DISPLAY, fontWeight: 900, fontSize: 120, lineHeight: 1, color: C.yellow, letterSpacing: -3 }}>S/300</div>
+      <Card at={48.15} top={345} h={210}>
+        <div style={{ position: "absolute", left: 50, top: 26, fontFamily: DISPLAY, fontWeight: 900, fontSize: 46, color: "#fff" }}>PÁGINA WEB</div>
+        <div style={{ position: "absolute", left: 50, top: 90, fontFamily: BODY, fontWeight: 700, fontSize: 30, color: C.cyan }}>+ Dominio .com + Hosting</div>
+        <div style={{ position: "absolute", left: 50, top: 140, display: "flex", alignItems: "center", gap: 14 }}>
+          <span style={{ position: "relative", fontFamily: DISPLAY, fontWeight: 800, fontSize: 34, color: "#c9d4e6" }}>
+            S/300
+            <span style={{ position: "absolute", left: -4, right: -4, top: "50%", height: 5, background: "#ff3b4d", transform: "rotate(-8deg)" }} />
+          </span>
+          <span style={{ padding: "4px 14px", borderRadius: 999, background: "#ff3b4d", color: "#fff", fontFamily: DISPLAY, fontWeight: 900, fontSize: 22 }}>PROMOCIÓN</span>
+        </div>
+        <div style={{ position: "absolute", right: 40, top: 40, fontFamily: DISPLAY, fontWeight: 900, fontSize: 120, lineHeight: 1, color: C.yellow, letterSpacing: -3 }}>S/250</div>
       </Card>
-      <Card at={48.4} top={572} h={268} accent={C.yellow}>
+      <Card at={48.4} top={575} h={268} accent={C.yellow}>
         <div style={{ position: "absolute", left: 50, top: 26, fontFamily: DISPLAY, fontWeight: 900, fontSize: 40, color: "#fff" }}>CATÁLOGO DIGITAL PDF</div>
         <div style={{ position: "absolute", left: 50, top: 112, fontFamily: DISPLAY, fontWeight: 800, fontSize: 34, color: "#fff" }}>DESDE</div>
         <div style={{ position: "absolute", left: 200, top: 90, fontFamily: DISPLAY, fontWeight: 900, fontSize: 96, lineHeight: 1, color: C.yellow }}>S/35</div>

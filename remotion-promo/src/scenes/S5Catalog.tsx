@@ -69,22 +69,26 @@ export const S5Catalog: React.FC = () => {
       )}
       {!intro && !priceMode && (
         <>
-          {/* tres catálogos que entran escalonados y se abren */}
-          {([["moda", 230, 470, -8, 23.14], ["belleza", 850, 520, 8, 23.5], ["restaurante", 540, 760, 0, 23.84]] as const).map(([k, x, y, r, at], i) => {
+          {/* catálogo principal + dos secundarios, todos dentro del encuadre */}
+          {([["restaurante", 150, 380, 780, 0, 22.45], ["moda", 50, 935, 440, -3, 22.9], ["belleza", 590, 935, 440, 3, 23.2]] as const).map(([k, x, y, w, r, at], i) => {
             const kk = pop(frame, at, { damping: 15, stiffness: 120 });
-            const w = k === "restaurante" ? 720 : 470;
+            const out = k === "belleza" ? kf(t, [[25.7, 0], [26.1, 1]]) : 0;
             return (
-              <div key={k} style={{ position: "absolute", left: x - w / 2, top: y + Math.sin(t * 1.3 + i) * 10, transform: `translateY(${(1 - kk) * 900}px) rotate(${r}deg)`, opacity: Math.min(1, kk * 2), clipPath: `inset(0 0 ${(1 - Math.min(1, kk * 1.4)) * 100}% 0)` }}>
-                <CatalogBook th={CATALOGS[k]} open={open} w={w} />
+              <div key={k} style={{ position: "absolute", left: x + out * 700, top: y + Math.sin(t * 1.3 + i) * 6, transform: `translateX(${(1 - kk) * (k === "moda" ? -700 : k === "belleza" ? 700 : 0)}px) scale(${k === "restaurante" ? 0.5 + 0.5 * kk : 1}) rotate(${r}deg)`, opacity: Math.min(1, kk * 2) * (1 - out) }}>
+                <CatalogBook th={CATALOGS[k]} open={k === "restaurante" ? open : kf(t, [[at + 0.6, 0], [at + 1.3, 1]])} w={w} />
               </div>
             );
           })}
-          <Phone width={230} glow={0.8} style={{ left: 800, top: 820, transform: `translateY(${(1 - pop(frame, 25.7, { damping: 14 })) * 800}px) rotate(6deg)` }}>
-            <div style={{ position: "absolute", left: 0, top: 0, width: 480, height: 1000, transform: `scale(${(230 * 0.93) / 480})`, transformOrigin: "0 0" }}>
+          {t > 25.86 && (
+            <div style={{ position: "absolute", left: 830, top: 350, transform: `scale(${pop(frame, 25.86, { damping: 8 })}) rotate(10deg)`, padding: "12px 26px", borderRadius: 16, background: "#e63946", color: "#fff", fontFamily: DISPLAY, fontWeight: 900, fontSize: 52, boxShadow: "0 14px 30px rgba(0,0,0,.4)" }}>PDF</div>
+          )}
+          <Phone width={220} glow={0.8} style={{ left: 800, top: 770, transform: `translateX(${(1 - pop(frame, 25.9, { damping: 14 })) * 500}px) rotate(6deg)` }}>
+            <div style={{ position: "absolute", left: 0, top: 0, width: 480, height: 1000, transform: `scale(${(220 * 0.93) / 480})`, transformOrigin: "0 0" }}>
               <PdfViewer t={t} accent={CATALOGS.restaurante.accent} />
             </div>
           </Phone>
-          <Kinetic top={200} size={72} exitAt={26.8} words={[{ text: "CATÁLOGO", at: 24.0 }, { text: "DIGITAL", at: 24.62, color: C.cyan }, { text: "", at: 0, br: true }, { text: "EN PDF", at: 25.86, color: C.yellow }]} />
+          <Kinetic top={205} size={68} exitAt={25.75} words={[{ text: "CATÁLOGO", at: 22.65 }, { text: "DIGITAL", at: 24.62, color: C.cyan }]} />
+          <Kinetic top={205} size={68} exitAt={26.8} words={[{ text: "EN FORMATO", at: 25.86 }, { text: "PDF", at: 25.9, color: C.yellow }]} />
         </>
       )}
       {priceMode && (
@@ -92,22 +96,21 @@ export const S5Catalog: React.FC = () => {
           <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "center", fontFamily: DISPLAY, fontWeight: 900, fontSize: 52, color: "#fff", transform: `scale(${pop(frame, 26.9)})` }}>
             CATÁLOGO DIGITAL <span style={{ color: "#fff", background: "#e63946", padding: "0 14px", borderRadius: 10 }}>PDF</span>
           </div>
-          <PriceSlam at={27.11} preAt={26.17} top={275} pre="DESDE" price="S/35" size={200} />
-          <div style={{ position: "absolute", left: 0, right: 0, top: 530, textAlign: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 40, color: C.yellow, opacity: pop(frame, 27.4) }}>Precio base</div>
-          <div style={{ position: "absolute", left: 120, right: 120, top: 590, textAlign: "center", fontFamily: BODY, fontWeight: 600, fontSize: 28, color: "#e7eefb", padding: "10px 16px", borderRadius: 14, background: "rgba(11,31,59,.8)", border: "2px solid rgba(255,255,255,.18)", opacity: pop(frame, 27.73) }}>
+          <PriceSlam at={27.11} preAt={26.17} top={265} pre="DESDE" price="S/35" size={180} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 525, textAlign: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 40, color: C.yellow, opacity: pop(frame, 27.4) }}>Precio base</div>
+          <div style={{ position: "absolute", left: 110, right: 110, top: 588, textAlign: "center", fontFamily: BODY, fontWeight: 600, fontSize: 28, color: "#e7eefb", padding: "10px 16px", borderRadius: 14, background: "rgba(11,31,59,.8)", border: "2px solid rgba(255,255,255,.18)", opacity: pop(frame, 27.73) }}>
             Precio final según cantidad de páginas, productos y diseño
           </div>
-          <div style={{ position: "absolute", left: 540 - 330 - 90, top: 730 + Math.sin(t * 1.2) * 8, transform: `scale(${pop(frame, 27.0)})` }}>
-            <CatalogBook th={styleTh} open={1} w={660} accent={accent} swap={swap} tags={tags} />
+          <div style={{ position: "absolute", left: 60, top: 690 + Math.sin(t * 1.2) * 8, transform: `scale(${pop(frame, 27.0)})` }}>
+            <CatalogBook th={styleTh} open={1} w={700} accent={accent} swap={swap} tags={tags} />
           </div>
-          <Phone width={210} glow={0.8} style={{ left: 830, top: 760, transform: "rotate(6deg)" }}>
+          <Phone width={210} glow={0.8} style={{ left: 820, top: 720, transform: "rotate(6deg)" }}>
             <div style={{ position: "absolute", left: 0, top: 0, width: 480, height: 1000, transform: `scale(${(210 * 0.93) / 480})`, transformOrigin: "0 0" }}>
               <PdfViewer t={t} accent={accent} />
             </div>
           </Phone>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 1210, textAlign: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 1, opacity: 0 }}>.</div>
           {t >= 29.17 && (
-            <div style={{ position: "absolute", left: 40, top: 690, padding: "8px 18px", borderRadius: 999, background: C.cyan, color: C.navy, fontFamily: DISPLAY, fontWeight: 900, fontSize: 28, transform: `scale(${pop(frame, 29.17)})` }}>
+            <div style={{ position: "absolute", left: 60, top: 660, padding: "8px 18px", borderRadius: 999, background: C.cyan, color: C.navy, fontFamily: DISPLAY, fontWeight: 900, fontSize: 28, transform: `scale(${pop(frame, 29.17)})` }}>
               {step(t, [[29.17, "TUS COLORES"], [29.74, "TUS PRODUCTOS"], [30.45, "TUS PRECIOS"], [31.02, "TU ESTILO"]])}
             </div>
           )}

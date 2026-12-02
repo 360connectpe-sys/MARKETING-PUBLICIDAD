@@ -7,8 +7,8 @@ export const f = (s: number) => Math.round(s * FPS);
 export const S = {
   s1: 0, // gancho: calle comercial
   s2: 7.46, // página web S/300
-  s3: 11.12, // dominio + hosting
-  s4: 13.2, // personalización
+  s3: 11.5, // dominio + hosting
+  s4: 13.6, // personalización
   s5: 20.75, // catálogo PDF desde S/35
   s6: 32.29, // conexión con clientes
   s7: 36.65, // diferentes negocios

@@ -53,14 +53,14 @@ export const S6Share: React.FC = () => {
         </div>
       ))}
       {/* emprendedor con su celular */}
-      <Toon look={CAST.emprendedor} id="s6-emp" p={{ x: phone.x - 20, y: 1260, scale: 0.78, armR: [70, -100], handR: "phone", phoneScreen: "#25D366", armL: [t > 32.93 && t < 33.6 ? 150 : 25, t > 32.93 && t < 33.6 ? -30 : 10], handL: t > 32.93 && t < 33.6 ? "open" : "ball", face: t > 34.2 ? "grin" : "smile", lookY: 0.5, lookX: 0.3, blink: blinkAt(t, 4) }} />
+      <Toon look={CAST.emprendedor} id="s6-emp" p={{ x: phone.x - 20, y: 1230, scale: 0.85, armR: [70, -100], handR: "phone", phoneScreen: "#25D366", armL: [t > 32.93 && t < 33.6 ? 150 : 25, t > 32.93 && t < 33.6 ? -30 : 10], handL: t > 32.93 && t < 33.6 ? "open" : "ball", face: t > 34.2 ? "grin" : "smile", lookY: 0.5, lookX: 0.3, blink: blinkAt(t, 4) }} />
       {/* clientes */}
       {CLIENTS.map((c, i) => {
         const k = pop(frame, c.at, { damping: 12 });
         return (
           <div key={i} style={{ position: "absolute", left: 800 - 120, top: c.y - 120, width: 240, height: 240, transform: `scale(${k})` }}>
             <div style={{ position: "absolute", inset: 0, borderRadius: "50%", overflow: "hidden", background: "linear-gradient(160deg,#1a4a8f,#0b1f3b)", border: `5px solid ${C.cyan}`, boxShadow: `0 0 30px rgba(0,212,255,.5)` }}>
-              <Toon look={c.look} id={`s6-c${i}`} p={{ x: 120, y: 420, scale: 0.62, armR: [60, -110], handR: "phone", phoneScreen: "#FFC107", lookY: 0.6, face: t > c.at + 0.6 ? "happy" : "smile", blink: blinkAt(t, i) }} />
+              <Toon look={c.look} id={`s6-c${i}`} p={{ x: 120, y: 330, scale: 0.48, armR: [60, -110], handR: "phone", phoneScreen: "#FFC107", lookY: 0.6, face: t > c.at + 0.6 ? "happy" : "smile", blink: blinkAt(t, i) }} />
             </div>
             {t > c.at + 0.5 && (
               <div style={{ position: "absolute", right: 150, top: -10, padding: "10px 16px", borderRadius: "18px 18px 4px 18px", background: "#fff", fontFamily: BODY, fontWeight: 700, fontSize: 24, color: "#111", whiteSpace: "nowrap", transform: `scale(${pop(frame, c.at + 0.5)})`, transformOrigin: "100% 100%", boxShadow: "0 10px 24px rgba(0,0,0,.3)" }}>{c.msg}</div>

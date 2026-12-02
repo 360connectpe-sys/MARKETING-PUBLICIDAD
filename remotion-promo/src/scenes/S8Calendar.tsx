@@ -59,7 +59,6 @@ export const S8Calendar: React.FC = () => {
           const cyp = 520 + 130 + 14 + 50 + row * 78 + 39;
           return <div key={i} style={{ position: "absolute", left: cxp - 60, top: cyp - 60, width: 120, height: 120, borderRadius: 60, border: `6px solid ${C.yellow}`, transform: `scale(${1 + k * 5})`, opacity: 1 - k }} />;
         })}
-      <Toon look={CAST.jimmy} id="s8-jimmy" p={{ x: 930, y: 1300, scale: 0.42, armL: [140, -20], handL: "point", face: t > hit ? "grin" : "smile", talk: talkAt(t), blink: blinkAt(t, 6), lookX: -0.6, lookY: -0.5, flip: false }} />
       <Kinetic top={205} size={64} exitAt={45.6} words={[{ text: "¡NO DEJES PASAR", at: 43.89 }, { text: "", at: 0, br: true }, { text: "ESTA OPORTUNIDAD!", at: 44.68, color: C.yellow }]} />
       <Kinetic top={200} size={62} words={[{ text: "PROMOCIÓN HASTA EL", at: 45.71 }, { text: "", at: 0, br: true }, { text: "20 DE DICIEMBRE", at: 47.12, color: C.yellow, size: 78 }]} />
     </AbsoluteFill>

@@ -13,7 +13,7 @@ fs.mkdirSync("out/review", { recursive: true });
 const files = [];
 for (const s of secs) {
   const out = `out/review/f-${String(s).padStart(5, "0")}.png`;
-  await renderStill({ serveUrl, composition, output: out, frame: Math.round(s * 30), browserExecutable: BROWSER, chromiumOptions: { gl: "swangle" }, scale: 0.5 });
+  await renderStill({ serveUrl, composition, output: out, frame: Math.round(s * 30), browserExecutable: BROWSER, chromiumOptions: { gl: "swiftshader" }, scale: 0.5 });
   files.push(out);
 }
 execFileSync("python3", ["-I", "-c", `

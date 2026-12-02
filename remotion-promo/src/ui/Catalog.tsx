@@ -50,14 +50,14 @@ export const CatalogBook: React.FC<{ th: CatalogTheme; open: number; w: number; 
         <div key={i} style={{ position: "relative", borderRadius: 10, background: th.photoBg, overflow: "hidden", gridColumn: side === "L" && i === 0 ? "1 / span 2" : undefined, display: "grid", placeItems: "center" }}>
           <Item kind={k} size={side === "L" && i === 0 ? pw * 0.62 : pw * 0.34} />
           <div style={{ position: "absolute", left: 8, bottom: 8, width: "55%", height: 8, borderRadius: 4, background: ac }} />
-          {tags > 0 && <div style={{ position: "absolute", right: 6, top: 6, padding: "3px 8px", borderRadius: 8, background: ac, color: "#fff", fontFamily: "Inter", fontWeight: 800, fontSize: pw * 0.045, transform: `scale(${tags})` }}>S/ ··</div>}
+          {tags > 0 && <div style={{ position: "absolute", right: 6, top: 6, padding: "3px 8px", borderRadius: 8, background: ac, color: "#fff", fontFamily: "Inter", fontWeight: 800, fontSize: pw * 0.045, transform: `scale(${tags})` }}>PRECIO</div>}
         </div>
       ))}
     </div>
   );
   return (
-    <div style={{ position: "relative", width: w, height: h }}>
-      <div style={{ position: "absolute", left: 6, top: 14, width: w, height: h, borderRadius: 14, background: "rgba(0,0,0,.35)", filter: "blur(10px)" }} />
+    <div style={{ position: "relative", width: w, height: h, transform: `translateX(${(-w / 4) * (1 - open)}px)` }}>
+      <div style={{ position: "absolute", left: 6 + pw * (1 - open), top: 14, width: pw + pw * open, height: h, borderRadius: 14, background: "rgba(0,0,0,.35)", filter: "blur(10px)" }} />
       {open > 0.02 && (
         <>
           <Page side="L" />

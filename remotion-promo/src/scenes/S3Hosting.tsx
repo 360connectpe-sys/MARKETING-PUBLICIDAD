@@ -1,83 +1,85 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { kf } from "../components/kf";
 import { PremiumBg } from "../components/PremiumBg";
-import { Chip, Check } from "../components/Brand";
-import { Phone } from "../components/Phone";
-import { SiteMobile, THEMES } from "../ui/Site";
+import { Check } from "../components/Brand";
 import { Kinetic } from "../components/Kinetic";
 import { pop } from "../components/anim";
 import { C, BODY, DISPLAY } from "../theme";
 import { FPS } from "../timing";
 
-/** Escena 3 — dominio + hosting incluidos: la web se publica en internet. */
+/** Tarjeta grande con título, ilustración y sello "INCLUIDO". */
+const Feature: React.FC<{ at: number; okAt: number; top: number; title: string; accent: string; children: React.ReactNode }> = ({ at, okAt, top, title, accent, children }) => {
+  const frame = useCurrentFrame();
+  const k = pop(frame, at, { damping: 15, stiffness: 160 });
+  const ok = pop(frame, okAt, { damping: 9, stiffness: 240 });
+  return (
+    <div style={{ position: "absolute", left: 70, right: 70, top, height: 340, borderRadius: 40, background: "linear-gradient(140deg, rgba(13,140,255,.28), rgba(11,31,59,.92))", border: `3px solid ${accent}`, boxShadow: `0 30px 70px rgba(0,0,0,.45), 0 0 50px rgba(0,212,255,.18)`, transform: `translateX(${(1 - k) * (top < 600 ? -1100 : 1100)}px)`, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 44, top: 30, fontFamily: DISPLAY, fontWeight: 900, fontSize: 52, color: "#fff", letterSpacing: 1 }}>{title}</div>
+      <div style={{ position: "absolute", right: 36, top: 26, display: "flex", alignItems: "center", gap: 12, padding: "10px 24px", borderRadius: 999, background: "#22c55e", color: "#fff", fontFamily: DISPLAY, fontWeight: 900, fontSize: 32, transform: `scale(${ok})`, boxShadow: "0 10px 26px rgba(34,197,94,.45)" }}>
+        <Check size={34} color="#15803d" /> INCLUIDO
+      </div>
+      <div style={{ position: "absolute", left: 44, right: 44, top: 120, bottom: 34 }}>{children}</div>
+    </div>
+  );
+};
+
+/** Escena 3 — la web incluye dominio .com y hosting. */
 export const S3Hosting: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const url = "www.tunegocio.com";
-  const typed = url.slice(0, Math.max(0, Math.min(url.length, Math.floor((t - 11.2) / 0.03))));
-  const hub = { x: 540, y: 800 };
-  const server = { x: 230, y: 830 };
-  const phone = { x: 850, y: 830 };
-  const live = t > 12.95;
+  const n = Math.max(0, Math.min(url.length, Math.floor((t - 11.6) / 0.035)));
+  const live = pop(frame, 12.95, { damping: 12 });
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <PremiumBg seed="s3" drift={t * 40} yellow={false} />
-      {/* barra de dirección */}
-      <div style={{ position: "absolute", left: 90, right: 90, top: 330, height: 110, borderRadius: 30, background: "#fff", display: "flex", alignItems: "center", gap: 18, padding: "0 30px", boxShadow: "0 20px 50px rgba(0,0,0,.45)", transform: `scale(${pop(frame, 11.15, { damping: 14 })})` }}>
-        <svg width={40} height={40} viewBox="0 0 24 24"><rect x={5} y={11} width={14} height={10} rx={2} fill="#22c55e" /><path d="M8 11 V8 a4 4 0 0 1 8 0 V11" stroke="#22c55e" strokeWidth={2.4} fill="none" /></svg>
-        <span style={{ fontFamily: BODY, fontWeight: 700, fontSize: 44, color: C.navy }}>
-          {typed}
-          <span style={{ opacity: Math.floor(t * 4) % 2 ? 1 : 0, color: C.blue }}>|</span>
-        </span>
-      </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 466, display: "flex", justifyContent: "center" }}>
-        <Chip text="DOMINIO INCLUIDO" at={11.75} icon={<Check size={40} />} size={40} />
-      </div>
-      {/* conexiones servidor → internet → celular */}
-      <svg style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }}>
-        {[server, phone].map((p, i) => {
-          const d = Math.max(0, Math.min(1, (t - 12.3 - i * 0.2) / 0.35));
-          const ph = ((t * 1.4 + i * 0.5) % 1);
-          return (
-            <g key={i}>
-              <line x1={hub.x} y1={hub.y} x2={hub.x + (p.x - hub.x) * d} y2={hub.y + (p.y - hub.y) * d} stroke={C.cyan} strokeWidth={6} strokeDasharray="14 10" strokeDashoffset={-t * 80} />
-              {d >= 1 && <circle cx={i ? hub.x + (p.x - hub.x) * ph : p.x + (hub.x - p.x) * ph} cy={i ? hub.y + (p.y - hub.y) * ph : p.y + (hub.y - p.y) * ph} r={12} fill="#fff" style={{ filter: `drop-shadow(0 0 10px ${C.cyan})` }} />}
-            </g>
-          );
-        })}
-        {/* globo */}
-        <g transform={`translate(${hub.x} ${hub.y}) scale(${pop(frame, 11.9)})`}>
-          <circle r={110} fill="rgba(13,140,255,.25)" stroke={C.cyan} strokeWidth={6} />
-          {[0, 1, 2].map((i) => <ellipse key={i} rx={Math.abs(Math.cos(t * 0.8 + i)) * 110} ry={110} fill="none" stroke={C.cyan} strokeWidth={3} opacity={0.7} />)}
-          {[-50, 0, 50].map((y) => <ellipse key={y} cy={y} rx={Math.sqrt(110 * 110 - y * y)} ry={16} fill="none" stroke={C.cyan} strokeWidth={3} opacity={0.6} />)}
-        </g>
-      </svg>
-      {/* servidor */}
-      <div style={{ position: "absolute", left: server.x - 110, top: server.y - 170, width: 220, height: 340, borderRadius: 24, background: "linear-gradient(180deg,#1d2b4a,#0e1730)", border: `4px solid ${C.blue}`, boxShadow: `0 0 40px rgba(13,140,255,.5)`, transform: `translateX(${(1 - pop(frame, 12.2, { damping: 14 })) * -500}px)`, padding: 20, boxSizing: "border-box", display: "grid", gap: 14 }}>
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} style={{ height: 52, borderRadius: 10, background: "#0a1226", display: "flex", alignItems: "center", gap: 10, padding: "0 14px" }}>
-            {[0, 1, 2].map((k) => <div key={k} style={{ width: 12, height: 12, borderRadius: 6, background: (Math.floor(t * 8) + i + k) % 3 ? C.cyan : "#22c55e", boxShadow: `0 0 10px ${C.cyan}` }} />)}
-            <div style={{ flex: 1, height: 8, borderRadius: 4, background: "rgba(255,255,255,.18)" }} />
+      <PremiumBg seed="s3" drift={t * 30} />
+      <Kinetic top={200} size={84} words={[{ text: "INCLUYE", at: 11.5, color: C.yellow }]} />
+      {/* DOMINIO .COM */}
+      <Feature at={11.55} okAt={11.78} top={340} title="DOMINIO .COM" accent={C.cyan}>
+        <div style={{ height: 120, borderRadius: 26, background: "#fff", display: "flex", alignItems: "center", gap: 18, padding: "0 28px", boxShadow: "inset 0 -4px 0 rgba(0,0,0,.08)" }}>
+          <svg width={46} height={46} viewBox="0 0 24 24"><rect x={5} y={11} width={14} height={10} rx={2} fill="#22c55e" /><path d="M8 11 V8 a4 4 0 0 1 8 0 V11" stroke="#22c55e" strokeWidth={2.4} fill="none" /></svg>
+          <span style={{ fontFamily: BODY, fontWeight: 800, fontSize: 54, color: C.navy, letterSpacing: -0.5 }}>
+            {url.slice(0, n).replace(".com", "")}
+            {n > url.length - 4 && <span style={{ color: C.blue }}>{url.slice(url.length - 4, n)}</span>}
+            <span style={{ color: C.blue, opacity: Math.floor(t * 4) % 2 ? 1 : 0 }}>|</span>
+          </span>
+        </div>
+        <div style={{ marginTop: 16, fontFamily: BODY, fontWeight: 600, fontSize: 28, color: C.muted }}>Tu propia dirección en internet (ejemplo)</div>
+      </Feature>
+      {/* HOSTING */}
+      <Feature at={12.3} okAt={12.5} top={720} title="HOSTING" accent={C.yellow}>
+        <div style={{ display: "flex", alignItems: "center", gap: 34, height: "100%" }}>
+          {/* servidor */}
+          <div style={{ width: 200, height: 170, borderRadius: 20, background: "linear-gradient(180deg,#1d2b4a,#0e1730)", border: `3px solid ${C.blue}`, padding: 14, boxSizing: "border-box", display: "grid", gap: 10, flexShrink: 0 }}>
+            {[0, 1, 2].map((i) => (
+              <div key={i} style={{ borderRadius: 8, background: "#0a1226", display: "flex", alignItems: "center", gap: 8, padding: "0 12px" }}>
+                {[0, 1, 2].map((k) => <div key={k} style={{ width: 11, height: 11, borderRadius: 6, background: (Math.floor(t * 8) + i + k) % 3 ? C.cyan : "#22c55e", boxShadow: `0 0 8px ${C.cyan}` }} />)}
+                <div style={{ flex: 1, height: 7, borderRadius: 4, background: "rgba(255,255,255,.2)" }} />
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <div style={{ position: "absolute", left: server.x - 120, width: 240, top: server.y + 190, textAlign: "center", fontFamily: DISPLAY, fontWeight: 800, fontSize: 30, color: "#fff", opacity: pop(frame, 12.3) }}>Servidor</div>
-      {/* celular con la web publicada */}
-      <Phone width={200} glow={live ? 1 : 0.3} style={{ left: phone.x - 100, top: phone.y - 206, transform: `translateX(${(1 - pop(frame, 12.3, { damping: 14 })) * 500}px)` }}>
-        <div style={{ position: "absolute", left: 0, top: 0, width: 480, height: 1000, transform: `scale(${(200 * 0.93) / 480})`, transformOrigin: "0 0" }}>
-          <SiteMobile th={THEMES.restaurante} t={t} />
+          {/* datos viajando hacia la web */}
+          <svg width={180} height={60} style={{ flexShrink: 0 }}>
+            <line x1={0} y1={30} x2={180} y2={30} stroke={C.cyan} strokeWidth={6} strokeDasharray="14 10" strokeDashoffset={-t * 90} />
+            <circle cx={((t * 220) % 180)} cy={30} r={10} fill="#fff" />
+          </svg>
+          {/* web publicada */}
+          <div style={{ position: "relative", width: 230, height: 170, borderRadius: 18, background: "#fff", overflow: "hidden", flexShrink: 0, boxShadow: `0 0 ${30 * live}px rgba(34,197,94,.8)` }}>
+            <div style={{ height: 34, background: C.navy, display: "flex", alignItems: "center", gap: 6, padding: "0 10px" }}>
+              {["#ff5f57", "#febc2e", "#28c840"].map((c) => <div key={c} style={{ width: 10, height: 10, borderRadius: 5, background: c }} />)}
+            </div>
+            <div style={{ margin: 12, height: 52, borderRadius: 8, background: "linear-gradient(135deg,#3b2a20,#140d09)" }} />
+            <div style={{ display: "flex", gap: 8, margin: "0 12px" }}>{[0, 1, 2].map((i) => <div key={i} style={{ flex: 1, height: 44, borderRadius: 6, background: "#eef2f8" }} />)}</div>
+          </div>
         </div>
-      </Phone>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1070, display: "flex", justifyContent: "center" }}>
-        <Chip text="HOSTING INCLUIDO" at={12.46} icon={<Check size={40} />} size={40} color={C.cyan} />
-      </div>
-      {live && (
-        <div style={{ position: "absolute", left: phone.x - 120, top: phone.y - 300, transform: `scale(${pop(frame, 12.95, { damping: 9 })}) rotate(-6deg)` }}>
-          <div style={{ padding: "10px 22px", borderRadius: 14, background: "#22c55e", color: "#fff", fontFamily: DISPLAY, fontWeight: 900, fontSize: 30 }}>¡EN LÍNEA!</div>
+      </Feature>
+      {/* en línea */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1100, display: "flex", justifyContent: "center", transform: `scale(${live})` }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 30px", borderRadius: 999, background: "rgba(11,31,59,.9)", border: "3px solid #22c55e", fontFamily: DISPLAY, fontWeight: 900, fontSize: 36, color: "#fff" }}>
+          <div style={{ width: 18, height: 18, borderRadius: 9, background: "#22c55e", boxShadow: `0 0 ${10 + Math.sin(t * 8) * 6}px #22c55e` }} />
+          TU WEB, EN LÍNEA
         </div>
-      )}
-      <Kinetic top={205} size={80} words={[{ text: "INCLUYE", at: 11.12, color: C.yellow }]} />
+      </div>
     </AbsoluteFill>
   );
 };
