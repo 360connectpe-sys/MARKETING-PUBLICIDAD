@@ -36,7 +36,7 @@ export const S1Problem: React.FC = () => {
         )}
       </AbsoluteFill>
       {/* lo que ve en su celular */}
-      <div style={{ position: "absolute", left: 0, top: 0, opacity: phoneOut, transform: `translateY(${(1 - pop(frame, 0.35, { damping: 15 })) * 900}px)` }}>
+      <div style={{ position: "absolute", left: 0, top: 0, opacity: phoneOut, transform: `translateY(${(1 - pop(frame, 0.35, { damping: 15 })) * 1500}px)` }}>
         <BigPhone x={400} y={420} w={280} rot={4}>
           <SearchFail t={t - 0.5} />
         </BigPhone>
@@ -49,7 +49,7 @@ export const S1Problem: React.FC = () => {
             const a = -2.4 + i * 0.53;
             return <Plate key={p} name={p} width={190} x={540 + Math.cos(a) * 330 * k} y={830 + Math.sin(a) * 260 * k} rotate={(a + 1.57) * 20} float={6} phase={i} opacity={Math.min(1, k * 2)} />;
           })}
-          <div style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${(1 - cK) * 700}px)` }}>
+          <div style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${(1 - cK) * 1200}px)` }}>
             <Connecti idPrefix="s1c" pose={{ ...BASE_POSE, x: 540, y: 1290, scale: 0.85, eyes: idea > 0.5 ? "happy" : "wide", browL: 1, browR: 1, armR: [kf(t, [[3.0, 20], [3.3, 160]]), -20], handR: "point", armL: [kf(t, [[3.3, 20], [3.6, 120]]), 20], handL: "open", squash: 1 + Math.sin(t * 9) * 0.02, waves: 1, glow: idea * 0.7, mouthOpen: idea > 0.5 ? 0.4 : 0, smile: 1 }} />
           </div>
           <div style={{ position: "absolute", left: 540 + 70, top: 1290 - 0.85 * 520 - 150, transform: `scale(${pop(frame, 3.0, { damping: 8 })})` }}>
