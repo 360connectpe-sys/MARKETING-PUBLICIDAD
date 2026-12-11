@@ -10,7 +10,7 @@ import { pop } from "../components/anim";
 import { FPS } from "../timing";
 
 const W = { grid: [15.55, 17.15], ig: [17.15, 18.15], tt: [18.15, 19.35], wa: [19.35, 20.25], g: [20.25, 22.3] } as const;
-const win = (t: number, [a, b]: readonly [number, number]) => interpolate(t, [a, a + 0.22, b - 0.18, b], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+const win = (t: number, [a, b]: readonly [number, number]) => interpolate(t, [a - 0.12, a + 0.1, b - 0.1, b + 0.12], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const st = (frame: number, at: number) => pop(frame, at, { damping: 13, stiffness: 150 });
 
 const Badge: React.FC<{ k: number; top: number; color: string; children: React.ReactNode }> = ({ k, top, color, children }) => (

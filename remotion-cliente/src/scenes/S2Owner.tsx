@@ -50,7 +50,7 @@ export const S2Owner: React.FC = () => {
           <NotFollowed t={t - 6.75} />
         </div>
       )}
-      <Kinetic top={200} size={70} exitAt={6.0} words={[{ text: "¡COMPRÓ Y", at: 4.0 }, { text: "", at: 0, br: true }, { text: "QUEDÓ FELIZ!", at: 5.02, color: C.yellow }]} />
+      <Kinetic top={200} size={70} exitAt={5.75} words={[{ text: "¡COMPRÓ Y", at: 4.0 }, { text: "", at: 0, br: true }, { text: "QUEDÓ FELIZ!", at: 5.02, color: C.yellow }]} />
       <Kinetic top={200} size={70} words={[{ text: "PERO SE FUE", at: 6.11 }, { text: "", at: 0, br: true }, { text: "SIN SEGUIRTE", at: 6.73, color: "#ff5a5a" }]} />
     </AbsoluteFill>
   );
