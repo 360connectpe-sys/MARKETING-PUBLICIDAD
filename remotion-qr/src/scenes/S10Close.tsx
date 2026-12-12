@@ -57,8 +57,11 @@ export const S10Close: React.FC = () => {
               <span style={{ fontFamily: "Poppins", fontWeight: 900, fontSize: 52, lineHeight: 1, color: INK }}>DÍAS<br />GRATIS</span>
             </div>
           </div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 538, display: "flex", justifyContent: "center" }}>
+            <div style={{ padding: "6px 26px", borderRadius: 999, background: "#e11d48", color: "#fff", fontFamily: "Poppins", fontWeight: 900, fontSize: 34, border: "4px solid #fff", boxShadow: "0 0 30px rgba(225,29,72,.55)" }}>PROMO: QR dinámico <span style={{ color: C.yellow }}>S/ 9.90 por 1 año</span></div>
+          </div>
           {/* contacto */}
-          <div style={{ position: "absolute", left: 120, right: 120, top: 590, display: "grid", gap: 14 }}>
+          <div style={{ position: "absolute", left: 120, right: 120, top: 625, display: "grid", gap: 14 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, padding: "16px 0", borderRadius: 999, background: "#25D366", color: "#fff", fontFamily: "Poppins", fontWeight: 900, fontSize: 52, border: `5px solid #fff`, boxShadow: `0 10px 30px rgba(0,0,0,.35), 0 0 ${20 + 20 * Math.max(0, Math.sin((t - FINAL) * 4))}px rgba(37,211,102,.8)`, transform: `scale(${1 + Math.max(0, Math.sin((t - FINAL) * 4)) * 0.025})` }}>
               <Glyph brand="whatsapp" size={58} /> 974 337 299
             </div>
@@ -68,7 +71,7 @@ export const S10Close: React.FC = () => {
               <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "10px 0", borderRadius: 999, background: "rgba(255,255,255,.12)", border: "3px solid rgba(255,255,255,.4)", color: "#fff", fontFamily: "Poppins", fontWeight: 800, fontSize: 28 }}><BrandBadge brand="tiktok" size={44} />@360connectpe</div>
             </div>
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 895, textAlign: "center", fontFamily: "Poppins", fontWeight: 900, fontSize: 44, lineHeight: 1.1, color: "#fff", opacity: kf(t, [[57.6, 0], [57.9, 1]]), transform: `translateY(${kf(t, [[57.6, 20], [57.95, 0]])}px)` }}>UN CÓDIGO, <span style={{ color: C.cyan }}>INFINITAS POSIBILIDADES.</span></div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 925, textAlign: "center", fontFamily: "Poppins", fontWeight: 900, fontSize: 44, lineHeight: 1.1, color: "#fff", opacity: kf(t, [[57.6, 0], [57.9, 1]]), transform: `translateY(${kf(t, [[57.6, 20], [57.95, 0]])}px)` }}>UN CÓDIGO, <span style={{ color: C.cyan }}>INFINITAS POSIBILIDADES.</span></div>
         </div>
       )}
       {/* Connecty: salta, señala arriba, señala WhatsApp y se despide */}

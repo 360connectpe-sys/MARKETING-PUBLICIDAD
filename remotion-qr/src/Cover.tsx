@@ -22,7 +22,7 @@ export const Cover: React.FC = () => (
     </div>
     <Connecti idPrefix="cov" pose={cPose(0, { x: 250, y: 1180, scale: 0.78, eyes: "happy", smile: 1, browL: 0.6, browR: 0.6, armR: [125, -10], handR: "point", armL: [150, -30], handL: "open", lookX: 0.8, lookY: -0.4, waves: 1, glow: 0.7 })} />
     <div style={{ position: "absolute", left: 60, right: 60, top: 1200, display: "grid", gap: 20, justifyItems: "center" }}>
-      <div style={{ padding: "10px 40px", borderRadius: 999, background: "#fff", fontFamily: "Poppins", fontWeight: 900, fontSize: 70, color: C.navy, border: "6px solid #1b1b2f" }}>DESDE <span style={{ color: "#0D8CFF" }}>S/ 9.90</span></div>
+      <div style={{ padding: "10px 36px", borderRadius: 999, background: "#fff", fontFamily: "Poppins", fontWeight: 900, fontSize: 62, color: C.navy, border: "6px solid #1b1b2f", position: "relative" }}><span style={{ position: "absolute", left: -30, top: -34, padding: "4px 16px", borderRadius: 10, background: "#e11d48", color: "#fff", fontSize: 30, transform: "rotate(-6deg)", border: "3px solid #fff" }}>PROMO</span>DESDE <span style={{ color: "#e11d48" }}>S/ 9.90</span> <span style={{ fontSize: 40 }}>POR 1 AÑO</span></div>
       <div style={{ padding: "10px 40px", borderRadius: 999, background: C.yellow, fontFamily: "Poppins", fontWeight: 900, fontSize: 60, color: "#1b1b2f", border: "6px solid #1b1b2f", boxShadow: "0 0 50px rgba(255,193,7,.6)" }}>PRUEBA GRATIS 7 DÍAS</div>
     </div>
   </AbsoluteFill>
