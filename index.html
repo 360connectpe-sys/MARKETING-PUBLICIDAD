@@ -695,6 +695,8 @@ img{height:auto}
 @media(max-width:960px){.servs,.qr-buy,.webs,.ship3{grid-template-columns:1fr}}
 @media(max-width:520px){.serv{padding:20px}.promo-strip{font-size:13.5px}.qr-ind,.qr-inc{padding:20px}.inc-list li{flex-direction:column;align-items:flex-start;gap:4px}}
 .pc-tag{align-self:flex-start}
+.p-tipo .dyn{background:#e3f9ec;color:#15803d}
+@media(max-width:520px){.p-tipo{display:flex;margin:4px 0 2px}.p-tipo span:not(.dyn){display:none}.p-tipo .dyn{font-size:10.5px;padding:2px 7px}}
 body.menu-open .float-wa{display:none}
 </style>
 </head>
@@ -811,7 +813,7 @@ body.menu-open .float-wa{display:none}
       <article class="serv reveal">
         <span class="serv-ic"><svg class="ico"><use href="#i-nfc"/></svg></span>
         <h3>Placas inteligentes NFC + QR</h3>
-        <p>Reseñas de Google, Instagram, TikTok y WhatsApp con un toque o un escaneo.</p>
+        <p>Reseñas de Google, Instagram, TikTok y WhatsApp con un toque o un escaneo. <b>Incluyen QR dinámico.</b></p>
         <p class="serv-price">Desde <b>S/ 39</b></p>
         <p class="serv-promo">3 o más: 20% de descuento + envío GRATIS</p>
         <a class="btn btn-primary" href="#productos">Ver placas</a>
@@ -819,15 +821,15 @@ body.menu-open .float-wa{display:none}
       <article class="serv reveal">
         <span class="serv-ic"><svg class="ico"><use href="#i-refresh"/></svg></span>
         <h3>QR dinámicos</h3>
-        <p>Un código que no cambia y un destino que puedes actualizar, con registro de interacciones.</p>
-        <p class="serv-price">Precio según tu necesidad</p>
-        <p class="serv-promo serv-promo-n">Para placas, cartas, vitrinas o material impreso</p>
+        <p>Un código que no cambia y un destino que puedes actualizar, con registro de interacciones. Incluido en placas y packs; también disponible por separado.</p>
+        <p class="serv-price">Independiente: precio por consultar</p>
+        <p class="serv-promo serv-promo-n">QR independiente para cartas, vitrinas o material impreso</p>
         <a class="btn btn-ghost" href="https://wa.me/51974337299?text=Hola%20360%20Connect%2C%20quiero%20consultar%20el%20precio%20de%20un%20QR%20din%C3%A1mico." target="_blank" rel="noopener">Consultar precio</a>
       </article>
       <article class="serv reveal">
         <span class="serv-ic"><svg class="ico"><use href="#i-web"/></svg></span>
         <h3>Soluciones web y catálogos digitales</h3>
-        <p>Página web con dominio o catálogo virtual para mostrar tus productos.</p>
+        <p>Página web con dominio y hosting, o catálogo virtual para mostrar tus productos.</p>
         <p class="serv-price">Catálogo desde <b>S/ 35</b> · Web <b>S/ 199</b></p>
         <p class="serv-promo serv-promo-n">Coordinamos el contenido por WhatsApp</p>
         <a class="btn btn-ghost" href="#plan-web">Ver opciones</a>
@@ -842,7 +844,7 @@ body.menu-open .float-wa{display:none}
   <div class="wrap center">
     <span class="tag reveal">Catálogo</span>
     <h2 class="title reveal">Placas inteligentes NFC + QR</h2>
-    <p class="sub reveal">Todas las placas funcionan con <b>NFC</b> (acercando el celular) y con <b>código QR</b> (escaneando con la cámara). Toca una foto para ver el detalle, elige la cantidad y tu pedido llega directo a nuestro WhatsApp.</p>
+    <p class="sub reveal">Todas las placas funcionan con <b>NFC</b> (acercando el celular) y con <b>código QR</b> (escaneando con la cámara), e <b>incluyen QR dinámico</b>: si cambias de enlace, actualizamos el destino sin cambiar la placa. Toca una foto para ver el detalle, elige la cantidad y tu pedido llega directo a nuestro WhatsApp.</p>
     <div class="promo-strip reveal"><span>🎁</span><p><b>Llevando 3 placas o más: 20% de descuento + envío GRATIS a todo el Perú.</b> Combina modelos como quieras; el carrito lo aplica solo.</p></div>
     <div class="filters">
       <button class="filter active" data-act="filter" data-f="all">Todos</button>
@@ -858,7 +860,7 @@ body.menu-open .float-wa{display:none}
   <div class="wrap center">
     <span class="tag reveal">20% + envío GRATIS</span>
     <h2 class="title reveal">Packs listos para tu negocio</h2>
-    <p class="sub reveal">Todos los packs incluyen <b>20% de descuento + envío GRATIS</b>. Si prefieres otros modelos, arma tu propio pack: con 3 placas o más la promoción se aplica sola.</p>
+    <p class="sub reveal">Todos los packs incluyen <b>20% de descuento + envío GRATIS</b> y sus placas vienen con <b>QR dinámico</b>. Si prefieres otros modelos, arma tu propio pack: con 3 placas o más la promoción se aplica sola.</p>
     <div class="packs" id="packsGrid"></div>
   </div>
 </section>
@@ -960,12 +962,12 @@ body.menu-open .float-wa{display:none}
         <h3>¿Qué incluye QR dinámico?</h3>
         <ul class="inc-list">
           <li><b>QR dinámico independiente</b><span class="si">Sí · es el servicio</span></li>
-          <li><b>Placas inteligentes NFC + QR</b><span class="op">Opcional · consulta condiciones</span></li>
-          <li><b>Packs de placas</b><span class="op">Opcional · consulta condiciones</span></li>
+          <li><b>Placas inteligentes NFC + QR</b><span class="si">Incluido</span></li>
+          <li><b>Packs de placas</b><span class="si">Incluido</span></li>
           <li><b>Plan Web S/ 199</b><span class="no">No incluido</span></li>
           <li><b>Catálogo virtual</b><span class="no">No incluido</span></li>
         </ul>
-        <p class="inc-note">Las placas vienen configuradas con el enlace de tu negocio. Si quieres que usen un QR dinámico, consúltanos por WhatsApp.</p>
+        <p class="inc-note">Las condiciones del servicio de QR dinámico se confirman por WhatsApp al coordinar tu pedido.</p>
       </div>
     </div>
   </div>
@@ -1006,7 +1008,7 @@ body.menu-open .float-wa{display:none}
     <div class="center">
       <span class="tag reveal">Soluciones web y catálogos digitales</span>
       <h2 class="title reveal">Tu negocio, también <span class="grad">en internet</span></h2>
-      <p class="sub reveal">Elige entre un catálogo virtual para mostrar tus productos o una página web completa con dominio. Ambas se pueden enlazar a tus placas NFC + QR.</p>
+      <p class="sub reveal">Elige entre un catálogo virtual para mostrar tus productos o una página web completa con dominio y hosting. Ambas se pueden enlazar a tus placas NFC + QR.</p>
     </div>
     <div class="webs">
       <div class="price-card pc-light reveal">
@@ -1024,10 +1026,11 @@ body.menu-open .float-wa{display:none}
       <div class="price-card reveal">
         <span class="pc-tag">Plan Web</span>
         <div class="pc-amt">S/ 199</div>
-        <p class="pc-what">Creación de página web + dominio</p>
+        <p class="pc-what">Creación de página web + dominio + hosting</p>
         <ul class="pc-list">
           <li><svg class="ico"><use href="#i-check"/></svg>Diseño de tu página</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Dominio</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Hosting (alojamiento de tu web)</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Carta o catálogo, redes y WhatsApp</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Contenido coordinado por WhatsApp</li>
         </ul>
@@ -1086,14 +1089,14 @@ body.menu-open .float-wa{display:none}
         <details><summary>¿Y si el celular del cliente no tiene NFC?</summary><p>No hay problema: todas las placas también tienen código QR, que se escanea con la cámara del celular.</p></details>
         <details><summary>¿Necesito instalar una aplicación?</summary><p>No. Tus clientes usan la cámara del celular (QR) o acercan un celular compatible con NFC. Tu panel de clientes también se abre desde el navegador, sin instalar nada.</p></details>
         <details><summary>¿Con qué celulares funciona?</summary><p>El QR funciona con la cámara de la gran mayoría de celulares actuales. La lectura NFC funciona en celulares compatibles con NFC (muchos Android y iPhone recientes) y, en algunos Android, requiere tener el NFC activado. Si un celular no lee NFC, siempre puede usar el QR.</p></details>
-        <details><summary>¿La placa viene con mis datos?</summary><p>Sí. Después de tu pedido nos envías por WhatsApp el nombre comercial de tu negocio y tus redes sociales, y configuramos el NFC y el QR con tu enlace.</p></details>
+        <details><summary>¿La placa viene con mis datos?</summary><p>Sí. Después de tu pedido nos envías por WhatsApp el nombre comercial de tu negocio y tus redes, y configuramos tu placa con su QR dinámico apuntando a tu enlace.</p></details>
       </div>
       <div class="faq">
         <h3 class="faq-h">QR dinámico y panel</h3>
         <details><summary>¿Qué es un QR dinámico?</summary><p>Es un código que lleva primero a un enlace permanente de 360 CONNECT (por ejemplo, 360connectpe.lat/q/…) y desde ahí al destino que elijas. Así podemos cambiar el destino sin cambiar el código impreso.</p></details>
         <details><summary>¿Cómo se cambia el destino?</summary><p>Escríbenos por WhatsApp y lo actualizamos por ti. Si tienes una cuenta con permiso de edición, también puedes cambiarlo desde tu panel; los enlaces a sitios nuevos pasan por una revisión de seguridad antes de activarse.</p></details>
-        <details><summary>¿Tengo que reemplazar mi placa si cambio el enlace?</summary><p>Si tu placa usa un QR dinámico de 360 CONNECT, no: el código impreso sigue igual y solo actualizamos el destino. Si tu placa tiene un enlace directo (QR estático), escríbenos y te indicamos la mejor opción.</p></details>
-        <details><summary>¿Qué pasa si cambio mis redes sociales?</summary><p>Con un QR dinámico, nos avisas (o lo cambias en tu panel, si tienes permiso) y tu placa empieza a llevar al nuevo perfil, sin reimprimir nada.</p></details>
+        <details><summary>¿Tengo que reemplazar mi placa si cambio el enlace?</summary><p>No. Nuestras placas incluyen QR dinámico: el código impreso sigue igual y solo actualizamos el destino. Escríbenos por WhatsApp o, si tienes permiso de edición, cámbialo desde tu panel.</p></details>
+        <details><summary>¿Qué pasa si cambio mis redes sociales?</summary><p>Nos avisas (o lo cambias en tu panel, si tienes permiso) y tu placa empieza a llevar al nuevo perfil, sin reimprimir nada, gracias al QR dinámico incluido.</p></details>
         <details><summary>¿Cómo accedo a mi panel?</summary><p>Entra a <a href="https://360connectpe.lat/app/">360connectpe.lat/app</a> y toca «Continuar con Google» con el correo que autorizamos para tu negocio. Si aún no tienes acceso, pídelo por WhatsApp.</p></details>
         <details><summary>¿Necesito una cuenta de Google?</summary><p>Solo para entrar al panel, que es opcional. Tus placas funcionan sin cuenta y puedes pedir cambios y ayuda por WhatsApp.</p></details>
         <details><summary>¿Qué representan las estadísticas?</summary><p>Son interacciones registradas: cada vez que alguien escanea el QR o acerca su celular a la placa. No son personas únicas (una misma persona puede escanear varias veces). La separación entre QR y NFC es aproximada.</p></details>
@@ -1101,9 +1104,9 @@ body.menu-open .float-wa{display:none}
       <div class="faq">
         <h3 class="faq-h">Compras, pagos y envíos</h3>
         <details><summary>¿Cómo funciona la promoción de 3 placas?</summary><p>Si llevas 3 placas o más (pueden ser modelos diferentes), recibes 20% de descuento en las placas y el envío es GRATIS a todo el Perú. El carrito lo aplica automáticamente.</p></details>
-        <details><summary>¿Qué incluye el Plan Web de S/ 199?</summary><p>La creación de una página web para tu negocio + dominio: tu carta o catálogo, tus redes sociales y tu WhatsApp en un solo lugar. Puedes enlazarla a tus placas NFC + QR, que se compran aparte. Coordinamos el contenido por WhatsApp.</p></details>
+        <details><summary>¿Qué incluye el Plan Web de S/ 199?</summary><p>La creación de una página web para tu negocio + dominio + hosting (el alojamiento de tu web): tu carta o catálogo, tus redes sociales y tu WhatsApp en un solo lugar. Puedes enlazarla a tus placas NFC + QR, que se compran aparte. Coordinamos el contenido por WhatsApp.</p></details>
         <details><summary>¿Qué es el catálogo virtual?</summary><p>Un catálogo digital con tus productos y precios, en un enlace para compartir por WhatsApp, redes o tus placas. No incluye dominio propio. Cuesta desde S/ 35; el precio final se confirma por WhatsApp.</p></details>
-        <details><summary>¿Qué productos incluyen QR dinámico?</summary><p>El QR dinámico independiente es el propio servicio (consulta su precio). En las placas y packs es opcional: consúltanos las condiciones. El Plan Web y el catálogo virtual no lo incluyen.</p></details>
+        <details><summary>¿Qué productos incluyen QR dinámico?</summary><p>Todas las placas NFC + QR y los packs incluyen QR dinámico. También ofrecemos QR dinámicos independientes (sin placa), con precio por consultar. El Plan Web y el catálogo virtual no lo incluyen. Las condiciones del servicio se confirman por WhatsApp al coordinar tu pedido.</p></details>
         <details><summary>¿Cómo pago?</summary><p>Aceptamos Yape, Plin, tarjetas y transferencias. Coordinamos el pago contigo por WhatsApp al confirmar tu pedido.</p></details>
         <details><summary>¿Hacen envíos fuera de Trujillo?</summary><p>Sí, a todo el Perú. Llevando 3 placas o más, el envío es GRATIS. Con 1 o 2 placas, enviamos por la agencia que prefieras y el costo se coordina por WhatsApp. En Trujillo el delivery siempre es gratis.</p></details>
         <details><summary>¿Cómo recibo atención y soporte?</summary><p>Por WhatsApp al 974 337 299. También te ayudamos a elegir la placa ideal para tu negocio.</p></details>
@@ -1232,7 +1235,7 @@ const PACKS = [
 ];
 
 // Plan con página web (no entra en la promo del 20%)
-const PLAN = {id:"plan-pro", nombre:"Plan Web Connect Pro · Página web + dominio", precio:199, img:"img/connecti.webp", promo:false};
+const PLAN = {id:"plan-pro", nombre:"Plan Web Connect Pro · Página web + dominio + hosting", precio:199, img:"img/connecti.webp", promo:false};
 /* ========================================================= */
 
 const $ = s => document.querySelector(s);
@@ -1256,7 +1259,7 @@ function renderGrid(f="all"){
       </button>
       <div class="p-body">
         <h3>${p.nombre}</h3>
-        <div class="p-tipo"><span>NFC + QR</span><span>${p.tipo}</span></div>
+        <div class="p-tipo"><span>NFC + QR</span><span class="dyn">QR dinámico incluido</span><span>${p.tipo}</span></div>
         <p>${p.desc}</p>
         <div class="p-uso"><b>Ideal para:</b> ${p.uso}</div>
         <div class="p-price">S/ ${p.precio} <small>c/u</small></div>
@@ -1461,7 +1464,7 @@ function openModal(id){
     <div class="m-info"><span class="tag" style="align-self:flex-start">${p.badge}</span>
       <h3>${p.nombre}</h3><p>${p.desc}</p>
       <p class="p-uso"><b>Ideal para:</b> ${p.uso} · <b>Formato:</b> ${p.tipo}</p>
-      <ul><li>📲 Funciona con NFC y con código QR</li><li>⚙️ La configuramos con el enlace de tu negocio</li><li>🚚 Delivery gratis en Trujillo · envíos a todo el Perú</li><li>🎁 3 placas o más: 20% de descuento + envío GRATIS</li></ul>
+      <ul><li>📲 Funciona con NFC y con código QR</li><li>🔄 Incluye QR dinámico: actualizamos el destino sin cambiar la placa</li><li>⚙️ La configuramos con el enlace de tu negocio</li><li>🚚 Delivery gratis en Trujillo · envíos a todo el Perú</li><li>🎁 3 placas o más: 20% de descuento + envío GRATIS</li></ul>
       <div class="p-price">S/ ${p.precio} <small>c/u</small></div>
       <div class="p-row" id="mRow">${qtyHtml("mqty",id,1)}<button class="btn btn-primary add" data-act="madd">Agregar 🛒</button></div>
     </div>`;
