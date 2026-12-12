@@ -1132,7 +1132,7 @@ try { cart = JSON.parse(localStorage.getItem("cart360") || "{}"); } catch(e){}
 for (const id in cart) if(!find(id)) delete cart[id];
 const qtySel = {};
 let modalId = null, modalQty = 1;
-const save = () => localStorage.setItem("cart360", JSON.stringify(cart));
+const save = () => { try { localStorage.setItem("cart360", JSON.stringify(cart)); } catch(e){} }; // si el navegador bloquea el almacenamiento, el carrito sigue funcionando en la página
 const qtyHtml = (act,id,n) => `<div class="qty"><button data-act="${act}" data-id="${id}" data-d="-1" aria-label="Menos">−</button><span>${n}</span><button data-act="${act}" data-id="${id}" data-d="1" aria-label="Más">+</button></div>`;
 
 function renderGrid(f="all"){
@@ -1594,7 +1594,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ if(!$("#pdModal").hidden){ Demo.close(); return; } closeModal(); closeCart(); } });
 // Datos del cliente: solo en memoria, nunca se guardan (se borran datos de versiones anteriores)
-["name360","city360","other360"].forEach(k=>localStorage.removeItem(k));
+try { ["name360","city360","other360"].forEach(k=>localStorage.removeItem(k)); } catch(e){}
 $("#checkout").addEventListener("submit", e => e.preventDefault());
 $("#checkout").addEventListener("input", e => {
   if (e.target.id==="fPhone") e.target.value = e.target.value.replace(/[^\d\s+]/g,"");
@@ -1638,8 +1638,8 @@ if ("IntersectionObserver" in window){
   const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.12});
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   // oculta el botón flotante mientras se usa la demo del celular (para que no tape el juego)
-  // el botón flotante de WhatsApp no tapa la demo del celular ni, en celulares, los botones de la portada
-  const fw={demo:false,hero:false}, aplicarFw=()=>$(".float-wa").classList.toggle("hide", fw.demo || (fw.hero && innerWidth<=760));
+  // el botón flotante de WhatsApp no tapa la demo del celular ni la portada (aparece al bajar)
+  const fw={demo:false,hero:false}, aplicarFw=()=>$(".float-wa").classList.toggle("hide", fw.demo || fw.hero);
   new IntersectionObserver(es => { fw.demo=es[0].isIntersecting; aplicarFw(); }, {threshold:.35}).observe($(".phone"));
   new IntersectionObserver(es => { fw.hero=es[0].isIntersecting; aplicarFw(); }, {threshold:0}).observe($(".hero-ctas"));
   addEventListener("resize", aplicarFw);
