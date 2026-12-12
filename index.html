@@ -1639,7 +1639,8 @@ if ("IntersectionObserver" in window){
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   // oculta el botón flotante mientras se usa la demo del celular (para que no tape el juego)
   // el botón flotante de WhatsApp no tapa la demo del celular ni la portada (aparece al bajar)
-  const fw={demo:false,hero:false}, aplicarFw=()=>$(".float-wa").classList.toggle("hide", fw.demo || fw.hero);
+  const fw={demo:false,hero:false,sim:false}, aplicarFw=()=>$(".float-wa").classList.toggle("hide", fw.demo || fw.hero || (fw.sim && innerWidth<=760));
+  new IntersectionObserver(es => { fw.sim=es[0].isIntersecting; aplicarFw(); }, {threshold:0}).observe($(".sim-dest"));
   new IntersectionObserver(es => { fw.demo=es[0].isIntersecting; aplicarFw(); }, {threshold:.35}).observe($(".phone"));
   new IntersectionObserver(es => { fw.hero=es[0].isIntersecting; aplicarFw(); }, {threshold:0}).observe($(".hero-ctas"));
   addEventListener("resize", aplicarFw);
