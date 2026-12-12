@@ -1,0 +1,10 @@
+# 360 Connect — https://360connectpe.lat
+User-agent: *
+Allow: /
+# Paneles privados y redirecciones de QR: no se indexan
+Disallow: /app/
+Disallow: /admin
+Disallow: /api/
+Disallow: /q/
+
+Sitemap: https://360connectpe.lat/sitemap.xml
