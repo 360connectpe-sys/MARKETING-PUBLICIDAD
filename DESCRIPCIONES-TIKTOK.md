@@ -4,6 +4,27 @@ Copiar y pegar. La línea de música es obligatoria en los videos con música CC
 
 ---
 
+## 360-connect-qr-dinamico.mp4 — Un mismo QR, infinitas posibilidades
+
+¿Sigues imprimiendo un QR nuevo cada vez que cambias tu enlace? 🖨️💸 Con los QR dinámicos de 360 Connect cambias el destino cuando quieras y sigues usando el MISMO código impreso.
+
+✅ WhatsApp, Instagram, TikTok, reseñas de Google, página web, catálogo o carta digital
+✅ Personalízalo con tus colores y tu logo
+✅ Panel y estadísticas de escaneos (en los planes que los incluyen)
+🔥 PROMO: QR dinámico a S/ 9.90 por 1 año
+🎁 Pide tu prueba GRATIS de 7 días
+🚀 Entrega 100 % digital y atención en todo el Perú
+
+📲 WhatsApp: 974 337 299
+🌐 360connectpe.lat
+📍 Trujillo, Perú
+
+Música: "Upbeat Corporate" – Soundrider/Dope (CC BY 3.0)
+
+#Trujillo #TrujilloPeru #NegociosTrujillo #EmprendedoresTrujillo #QRDinamico #CodigoQR #MarketingDigital #NegociosPeru #Emprendimiento #360Connect
+
+---
+
 ## 360-connect-cliente-perdido.mp4 — «¡Acabas de perder un cliente!»
 
 ¿Tu cliente compró, quedó feliz… y se fue sin seguirte? 😱 Entonces nunca se enterará de tus promos.
