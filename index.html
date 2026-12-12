@@ -538,7 +538,7 @@ footer a:hover{color:var(--cyan)}
 .steps4 p{font-size:14px;color:var(--muted)}
 
 /* Soluciones */
-.sol-sec{background:#fff}
+.sol-sec{background:var(--bg)}
 .sols{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:38px;text-align:left}
 .sol{border:1px solid #e3ebfa;border-radius:22px;padding:22px 18px;background:linear-gradient(180deg,#fff,#f5f9ff);transition:.25s}
 .sol:hover{transform:translateY(-4px);border-color:#bcd4ff}
@@ -629,6 +629,28 @@ img{height:auto}
 .mini-link{color:#0f4fc2}
 .pack .old{color:#5f6b87}
 .faq a{color:#0f4fc2}
+/* Plan Web */
+.plan-sec{background:#fff}
+.plan2{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.plan2-feats{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.plan2-feats li{display:flex;gap:12px;background:#f5f9ff;border:1px solid #e3ebfa;border-radius:16px;padding:16px}
+.plan2-feats .ico{color:var(--blue);margin-top:2px}
+.plan2-feats b{display:block;color:var(--navy);font-size:15px}
+.plan2-feats span{display:block;color:var(--muted);font-size:13.5px}
+.price-card{position:relative;border-radius:28px;padding:32px 28px;color:#fff;text-align:left;
+  background:radial-gradient(circle at 100% 0%,rgba(34,195,255,.35),transparent 50%),linear-gradient(155deg,var(--deep),var(--navy) 60%,#123478);box-shadow:0 30px 60px rgba(6,15,38,.28)}
+.pc-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--navy);background:#fff;border-radius:999px;padding:5px 12px}
+.pc-amt{font-size:64px;font-weight:800;line-height:1;margin:18px 0 6px;letter-spacing:-.02em}
+.pc-what{font-size:16px;color:#cfe0ff;font-weight:600}
+.pc-list{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.pc-list li{display:flex;gap:10px;align-items:center;font-size:15px;color:#e3ecff}
+.pc-list .ico{color:var(--cyan);width:18px;height:18px}
+.pc-btn{width:100%;min-height:52px}
+.pc-note{font-size:12.5px;color:#a9bbe6;margin-top:14px}
+@media(max-width:960px){.plan2{grid-template-columns:1fr;gap:28px}}
+@media(max-width:520px){.plan2-feats{grid-template-columns:1fr 1fr;gap:8px}.plan2-feats li{flex-direction:column;gap:6px;padding:12px}.plan2-feats span{display:none}.plan2-feats b{font-size:13.5px}.pc-amt{font-size:54px}.price-card{padding:26px 22px}}
+.ship-sec{background:#fff;padding-bottom:70px}
+.faq-sec{background:var(--bg)}
 body.menu-open .float-wa{display:none}
 </style>
 </head>
@@ -680,8 +702,8 @@ body.menu-open .float-wa{display:none}
     <nav class="nav-links" aria-label="Menú principal">
       <a href="#inicio">Inicio</a>
       <a href="#productos">Productos</a>
-      <a href="#qr-dinamicos">QR dinámicos</a>
       <a href="#packs">Packs</a>
+      <a href="#qr-dinamicos">QR dinámicos</a>
       <a href="#plan-web">Plan Web</a>
       <a href="#ayuda">Ayuda</a>
     </nav>
@@ -695,8 +717,8 @@ body.menu-open .float-wa{display:none}
     <div class="wrap">
       <a href="#inicio">Inicio</a>
       <a href="#productos">Productos</a>
-      <a href="#qr-dinamicos">QR dinámicos</a>
       <a href="#packs">Packs</a>
+      <a href="#qr-dinamicos">QR dinámicos</a>
       <a href="#plan-web">Plan Web</a>
       <a href="#soluciones">Soluciones por negocio</a>
       <a href="#ayuda">Ayuda</a>
@@ -725,7 +747,7 @@ body.menu-open .float-wa{display:none}
         <li><svg class="ico"><use href="#i-panel"/></svg>Panel de clientes</li>
         <li><svg class="ico"><use href="#i-truck"/></svg>Envíos a todo el Perú</li>
       </ul>
-      <p class="hero-price">Placas desde <b>S/ 39</b> · <b>20% de descuento</b> llevando 3 o más · <button class="link-btn" data-act="demo-open">📲 Prueba la placa</button></p>
+      <p class="hero-price">Placas desde <b>S/ 39</b> · <b>20% de descuento</b> llevando 3 o más</p>
     </div>
     <div class="mascot">
       <picture><source srcset="img/connecti.webp" type="image/webp"><img class="mascot-img" src="img/connecti.jpg" alt="Connecti, la mascota de 360 Connect, saludando junto a una señal NFC" width="744" height="640" fetchpriority="high"></picture>
@@ -759,10 +781,32 @@ body.menu-open .float-wa{display:none}
       <button class="filter" data-act="filter" data-f="redes">Redes y WhatsApp</button>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="split reveal">
-      <div class="split-card"><h3><svg class="ico"><use href="#i-tag"/></svg>Lo físico: tu placa</h3><ul><li>Chip NFC + código QR en cada placa</li><li>Modelos con soporte de mesa, adhesivo 3M o tarjeta compacta</li><li>Configurada con el enlace de tu negocio</li></ul></div>
-      <div class="split-card"><h3><svg class="ico"><use href="#i-refresh"/></svg>Lo digital: QR dinámico y panel</h3><ul><li>Destino actualizable sin cambiar la placa</li><li>Registro de interacciones y panel de clientes</li><li>Se coordina por WhatsApp al hacer tu pedido</li></ul><a href="#qr-dinamicos" class="mini-link">Cómo funciona el QR dinámico →</a></div>
-    </div>
+  </div>
+</section>
+
+<!-- PACKS -->
+<section id="packs" class="packs-sec">
+  <div class="wrap center">
+    <span class="tag reveal">Ahorra 20%</span>
+    <h2 class="title reveal">Packs listos para tu negocio</h2>
+    <p class="sub reveal">Ya vienen con el 20% de descuento. Si prefieres otros modelos, arma tu propio pack: con 3 placas o más el descuento se aplica solo.</p>
+    <div class="packs" id="packsGrid"></div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="wrap center">
+    <span class="tag reveal">Fácil y rápido</span>
+    <h2 class="title reveal">¿Cómo funciona?</h2>
+    <p class="sub reveal">Tus clientes no necesitan descargar ninguna aplicación.</p>
+    <ol class="steps4">
+      <li class="reveal"><span class="n" aria-hidden="true">1</span><svg class="ico big"><use href="#i-tag"/></svg><h3>Elige tu placa o solución digital</h3><p>Agrega tus placas al carrito o consúltanos por el QR dinámico y el Plan Web.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">2</span><svg class="ico big"><use href="#i-gear"/></svg><h3>Configuramos el destino de tu QR</h3><p>Nos pasas por WhatsApp tu enlace: reseñas, redes, WhatsApp, menú o web.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">3</span><svg class="ico big"><use href="#i-hand"/></svg><h3>Tus clientes escanean o acercan su celular</h3><p>Con la cámara (QR) o con un celular compatible con NFC.</p></li>
+      <li class="reveal"><span class="n" aria-hidden="true">4</span><svg class="ico big"><use href="#i-chart"/></svg><h3>Consulta y actualiza</h3><p>Revisa las interacciones y gestiona o solicita cambios de destino.</p></li>
+    </ol>
+    <button class="btn btn-ghost reveal" data-act="demo-open">📲 Prueba la placa en una demo</button>
   </div>
 </section>
 
@@ -869,19 +913,32 @@ body.menu-open .float-wa{display:none}
   </div>
 </section>
 
-<!-- CÓMO FUNCIONA -->
-<section id="como-funciona">
-  <div class="wrap center">
-    <span class="tag reveal">Fácil y rápido</span>
-    <h2 class="title reveal">¿Cómo funciona?</h2>
-    <p class="sub reveal">Tus clientes no necesitan descargar ninguna aplicación.</p>
-    <ol class="steps4">
-      <li class="reveal"><span class="n" aria-hidden="true">1</span><svg class="ico big"><use href="#i-tag"/></svg><h3>Elige tu placa o solución digital</h3><p>Agrega tus placas al carrito o consúltanos por el QR dinámico y el Plan Web.</p></li>
-      <li class="reveal"><span class="n" aria-hidden="true">2</span><svg class="ico big"><use href="#i-gear"/></svg><h3>Configuramos el destino de tu QR</h3><p>Nos pasas por WhatsApp tu enlace: reseñas, redes, WhatsApp, menú o web.</p></li>
-      <li class="reveal"><span class="n" aria-hidden="true">3</span><svg class="ico big"><use href="#i-hand"/></svg><h3>Tus clientes escanean o acercan su celular</h3><p>Con la cámara (QR) o con un celular compatible con NFC.</p></li>
-      <li class="reveal"><span class="n" aria-hidden="true">4</span><svg class="ico big"><use href="#i-chart"/></svg><h3>Consulta y actualiza</h3><p>Revisa las interacciones y gestiona o solicita cambios de destino.</p></li>
-    </ol>
-    <button class="btn btn-ghost reveal" data-act="demo-open">📲 Prueba la placa en una demo</button>
+<!-- PLAN WEB -->
+<section id="plan-web" class="plan-sec">
+  <div class="wrap plan2">
+    <div class="plan2-txt reveal">
+      <span class="tag">Plan Web</span>
+      <h2 class="title">La web de tu negocio <span class="grad">+ dominio</span></h2>
+      <p class="sub">Creamos una página para tu negocio, con dominio, donde tus clientes encuentran todo en un solo lugar. Enlázala a tus placas NFC + QR para que llegue con un toque.</p>
+      <ul class="plan2-feats">
+        <li><svg class="ico"><use href="#i-menu-food"/></svg><div><b>Carta o catálogo</b><span>Tus productos y precios en una página clara.</span></div></li>
+        <li><svg class="ico"><use href="#i-chat"/></svg><div><b>Redes y WhatsApp</b><span>Todos tus perfiles y tu contacto en un solo lugar.</span></div></li>
+        <li><svg class="ico"><use href="#i-web"/></svg><div><b>Dominio</b><span>Tu web con su propia dirección en internet.</span></div></li>
+        <li><svg class="ico"><use href="#i-nfc"/></svg><div><b>Lista para tus placas</b><span>Enlázala a tus placas NFC + QR.</span></div></li>
+      </ul>
+    </div>
+    <div class="price-card reveal">
+      <span class="pc-tag">Plan Web</span>
+      <div class="pc-amt">S/ 199</div>
+      <p class="pc-what">Creación de página web + dominio</p>
+      <ul class="pc-list">
+        <li><svg class="ico"><use href="#i-check"/></svg>Diseño de tu página</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Dominio</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Contenido coordinado por WhatsApp</li>
+      </ul>
+      <button class="btn btn-primary pc-btn" data-act="plan">Quiero mi web <svg class="ico"><use href="#i-arrow"/></svg></button>
+      <p class="pc-note">Las placas se compran aparte. El 20% de descuento aplica solo a placas.</p>
+    </div>
   </div>
 </section>
 
@@ -905,52 +962,6 @@ body.menu-open .float-wa{display:none}
     </div>
   </div>
 </section>
-
-<!-- PACKS -->
-<section id="packs" class="packs-sec">
-  <div class="wrap center">
-    <span class="tag reveal">Ahorra 20%</span>
-    <h2 class="title reveal">Packs listos para tu negocio</h2>
-    <p class="sub reveal">Ya vienen con el 20% de descuento. Si prefieres otros modelos, arma tu propio pack: con 3 placas o más el descuento se aplica solo.</p>
-    <div class="packs" id="packsGrid"></div>
-  </div>
-</section>
-
-<!-- PLAN NFC + WEB -->
-<section id="plan-web" class="dark">
-  <div class="wrap plan-grid">
-    <div class="reveal">
-      <span class="tag">Plan Web · Connect Pro</span>
-      <h2 class="title">La web de tu negocio <span class="grad">+ dominio</span></h2>
-      <p class="sub">Creamos una página hecha para tu negocio, con dominio: tus clientes ven tu carta, te siguen en redes y juegan por premios. Puedes enlazarla a tus placas NFC + QR. Más tiempo contigo, más motivos para volver.</p>
-      <div class="plan-feats">
-        <div class="feat"><div class="ic">🍽️</div><h4>Menú digital</h4><p>Tu carta o catálogo con precios, siempre actualizado.</p></div>
-        <div class="feat"><div class="ic">📱</div><h4>Redes sociales</h4><p>Todos tus perfiles y tu WhatsApp en un solo lugar.</p></div>
-        <div class="feat"><div class="ic">🎮</div><h4>Juegos</h4><p>Minijuegos para que tus clientes se diviertan mientras esperan.</p></div>
-        <div class="feat"><div class="ic">🏆</div><h4>Ranking con premios</h4><p>Los mejores jugadores ganan el premio que tú elijas, como un descuento.</p></div>
-      </div>
-      <div class="plan-price">
-        <div class="amt">S/ 199<small>Creación de página web + dominio</small></div>
-        <button class="btn btn-primary" data-act="plan">Quiero este plan 🛒</button>
-      </div>
-      <p class="plan-note">Coordinamos por WhatsApp el contenido de tu web y tu dominio. Las placas se compran aparte; el 20% de descuento aplica solo a placas.</p>
-    </div>
-    <div class="phone-wrap reveal">
-      <div class="phone" id="planPhone"><div class="screen">
-        <div class="ph-head"><b>☕ Café Demo</b><small>Así se vería la web de tu negocio</small></div>
-        <div class="ph-body" id="phBody"></div>
-        <div class="ph-tabs" id="phTabs">
-          <button data-act="tab" data-t="menu" class="on"><i>🍽️</i>Menú</button>
-          <button data-act="tab" data-t="redes"><i>📱</i>Redes</button>
-          <button data-act="tab" data-t="juego"><i>🎮</i>Juegos</button>
-          <button data-act="tab" data-t="rank"><i>🏆</i>Ranking</button>
-        </div>
-      </div></div>
-      <span class="demo-tag">👆 Demostración: pruébala, ¡incluso el juego!</span>
-    </div>
-  </div>
-</section>
-
 
 <!-- ENVÍOS -->
 <section id="envios" class="ship-sec">
@@ -992,7 +1003,7 @@ body.menu-open .float-wa{display:none}
       <div class="faq">
         <h3 class="faq-h">Compras, pagos y envíos</h3>
         <details><summary>¿Cómo funciona el 20% de descuento?</summary><p>Si llevas 3 placas o más (pueden ser diferentes), se aplica un 20% de descuento a las placas. El carrito lo calcula automáticamente.</p></details>
-        <details><summary>¿Qué incluye el Plan Connect Pro de S/ 199?</summary><p>La creación de una página web para tu negocio + dominio, con menú, redes sociales, juegos y un ranking donde los mejores jugadores ganan el premio que tú definas (por ejemplo, un descuento). Las placas NFC + QR se compran aparte.</p></details>
+        <details><summary>¿Qué incluye el Plan Web de S/ 199?</summary><p>La creación de una página web para tu negocio + dominio: tu carta o catálogo, tus redes sociales y tu WhatsApp en un solo lugar. Puedes enlazarla a tus placas NFC + QR, que se compran aparte. Coordinamos el contenido por WhatsApp.</p></details>
         <details><summary>¿Cómo pago?</summary><p>Aceptamos Yape, Plin, tarjetas y transferencias. Coordinamos el pago contigo por WhatsApp al confirmar tu pedido.</p></details>
         <details><summary>¿Hacen envíos fuera de Trujillo?</summary><p>Sí, a todo el Perú por la agencia que prefieras. El costo de envío se coordina por WhatsApp. En Trujillo el delivery es gratis.</p></details>
         <details><summary>¿Cómo recibo atención y soporte?</summary><p>Por WhatsApp al 974 337 299. También te ayudamos a elegir la placa ideal para tu negocio.</p></details>
@@ -1020,8 +1031,8 @@ body.menu-open .float-wa{display:none}
       <h4>Explora</h4>
       <ul>
         <li><a href="#productos">Productos</a></li>
-        <li><a href="#qr-dinamicos">QR dinámicos</a></li>
         <li><a href="#packs">Packs</a></li>
+        <li><a href="#qr-dinamicos">QR dinámicos</a></li>
         <li><a href="#plan-web">Plan Web</a></li>
         <li><a href="https://360connectpe.lat/app/">Mi cuenta</a></li>
         <li><a href="#ayuda">Ayuda</a></li>
@@ -1121,7 +1132,7 @@ const PACKS = [
 ];
 
 // Plan con página web (no entra en la promo del 20%)
-const PLAN = {id:"plan-pro", nombre:"Plan Connect Pro · Creación de página web + dominio", precio:199, img:"img/connecti.webp", promo:false};
+const PLAN = {id:"plan-pro", nombre:"Plan Web Connect Pro · Página web + dominio", precio:199, img:"img/connecti.webp", promo:false};
 /* ========================================================= */
 
 const $ = s => document.querySelector(s);
@@ -1355,48 +1366,14 @@ function openModal(id){
 }
 const closeModal = () => $("#modal").classList.remove("show");
 
-/* ---------- Demo del Plan Connect Pro ---------- */
-const DEMO_RANK = [["Lucía",18],["Mateo",15],["Valeria",12],["Diego",9]];
-let myScore = 0, game = {on:false,score:0,t:0,pos:-1,iv:null,mv:null};
-function stopGame(){ clearInterval(game.iv); clearInterval(game.mv); game.on=false; }
-function renderPhone(tab, root=$("#planPhone")){
-  stopGame(); game.root = root;
+/* ---------- Web de ejemplo (usada por «Prueba la placa») ---------- */
+function renderPhone(tab, root){
   root.querySelectorAll(".ph-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   const b = root.querySelector(".ph-body");
   if (tab==="menu") b.innerHTML = `<h5>🍽️ Nuestra carta</h5>` + [["Café americano","Recién pasado","S/ 6"],["Capuccino","Con espuma de leche","S/ 9"],["Sándwich mixto","Jamón y queso caliente","S/ 12"],["Torta de chocolate","Porción húmeda","S/ 10"],["Jugo de fresa","Con leche o agua","S/ 8"]]
     .map(i=>`<div class="m-item"><div><b>${i[0]}</b><small>${i[1]}</small></div><span>${i[2]}</span></div>`).join("");
-  else if (tab==="redes") b.innerHTML = `<h5>📱 Síguenos y escríbenos</h5>` + [["📸 Instagram","linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"],["🎵 TikTok","#111"],["💬 WhatsApp","#25d366"],["⭐ Déjanos tu reseña en Google","#4285f4"]]
+  else b.innerHTML = `<h5>📱 Síguenos y escríbenos</h5>` + [["📸 Instagram","linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"],["🎵 TikTok","#111"],["💬 WhatsApp","#25d366"],["⭐ Déjanos tu reseña en Google","#4285f4"]]
     .map(s=>`<div class="s-btn" style="background:${s[1]}">${s[0]}</div>`).join("") + `<p class="g-msg">En tu web real, cada botón abre tu perfil.</p>`;
-  else if (tab==="juego") b.innerHTML = `<h5>🎮 ¡Atrapa a Connecti!</h5>
-    <div class="g-hud"><span>⏱️ <span class="gT">15</span> s</span><span>Puntos: <span class="gS">0</span></span></div>
-    <div class="g-grid">${Array.from({length:9},(_,i)=>`<button class="g-cell" data-act="hit" data-i="${i}" aria-label="Casilla ${i+1}"><img src="img/connecti.jpg" alt=""></button>`).join("")}</div>
-    <div class="g-msg gMsg">Toca a Connecti todas las veces que puedas en 15 segundos.</div>
-    <button class="btn btn-primary g-start" data-act="start">▶ Jugar</button>`;
-  else {
-    const rows = DEMO_RANK.map(r=>[...r]); if (myScore>0) rows.push(["Tú",myScore,true]);
-    rows.sort((a,z)=>z[1]-a[1]);
-    const medal = ["🥇","🥈","🥉"], prize = ["Gana 20% de descuento","Gana 10% de descuento","Gana una bebida gratis"];
-    b.innerHTML = `<h5>🏆 Ranking del mes</h5>` + rows.map((r,i)=>`<div class="r-row ${r[2]?'me':''}"><span class="pos">${medal[i]||i+1}</span><span class="nm">${r[0]}${prize[i]?`<small>🎁 ${prize[i]}</small>`:""}</span><span class="pts">${r[1]}</span></div>`).join("")
-      + `<p class="g-msg">${myScore?"":"Juega para aparecer en el ranking. "}Los premios los decides tú.</p>`;
-  }
-}
-const gq = s => game.root && game.root.querySelector(s);
-function moveC(){
-  let n; do { n=Math.floor(Math.random()*9); } while(n===game.pos);
-  game.pos=n; game.root.querySelectorAll(".g-cell").forEach((c,i)=>c.classList.toggle("on",i===n));
-}
-function startGame(root){
-  stopGame(); game.root=root; game.on=true; game.score=0; game.t=15; game.pos=-1;
-  gq(".gS").textContent=0; gq(".gT").textContent=15; gq(".g-start").style.display="none"; gq(".gMsg").textContent="¡Rápido, tócalo!";
-  moveC(); game.mv=setInterval(moveC,750);
-  game.iv=setInterval(()=>{ game.t--; if(gq(".gT")) gq(".gT").textContent=game.t; if(game.t<=0) endGame(); },1000);
-}
-function endGame(){
-  stopGame(); myScore=Math.max(myScore,game.score);
-  game.root.querySelectorAll(".g-cell").forEach(c=>c.classList.remove("on"));
-  const hasRank = !!game.root.querySelector('.ph-tabs [data-t="rank"]');
-  gq(".gMsg").innerHTML=`<b>¡Hiciste ${game.score} punto${game.score===1?"":"s"}!</b><br>${hasRank?"Mira tu puesto en el 🏆 Ranking.":"Así se divierten tus clientes en tu web."}`;
-  const s=gq(".g-start"); s.style.display=""; s.textContent="↻ Jugar otra vez";
 }
 
 /* ---------- Demo interactiva: placa NFC + QR ---------- */
@@ -1448,7 +1425,6 @@ const Demo = (() => {
     el.plate.classList.toggle("qr", m==="qr");
     el.phone.classList.remove("open"); el.phone.classList.add("anim");
     el.phone.style.setProperty("--pw", st.pw+"px"); el.phone.style.setProperty("--ph", st.ph+"px");
-    stopGame();
     screenIdle(); home(); place();
     setTimeout(()=>el.phone && el.phone.classList.remove("anim"), 460);
   }
@@ -1511,11 +1487,11 @@ const Demo = (() => {
     el.screen.innerHTML = `<div class="screen pd-site">
       <div class="ph-head"><b>☕ Café Demo</b><small>Abierto desde la placa por ${st.mode==="nfc"?"NFC":"QR"}</small></div>
       <div class="ph-body"></div>
-      <div class="ph-tabs" style="grid-template-columns:repeat(3,1fr)">
-        <button data-act="tab" data-t="menu" class="on"><i>🍽️</i>Carta</button><button data-act="tab" data-t="redes"><i>📱</i>Redes</button><button data-act="tab" data-t="juego"><i>🎮</i>Juegos</button>
+      <div class="ph-tabs" style="grid-template-columns:repeat(2,1fr)">
+        <button data-act="tab" data-t="menu" class="on"><i>🍽️</i>Carta</button><button data-act="tab" data-t="redes"><i>📱</i>Redes</button>
       </div></div>`;
     renderPhone("menu", el.screen);
-    hint("🎉 ¡Listo! Así llega tu cliente a tu web. Explora la carta, las redes y el juego.", true);
+    hint("🎉 ¡Listo! Así llega tu cliente a tu web. Explora la carta y las redes.", true);
   }
 
   // ----- arrastre: solo desde el cuerpo del celular, nunca desde sus botones -----
@@ -1550,7 +1526,6 @@ const Demo = (() => {
   }
   function close(){
     if (!el.modal || el.modal.hidden) return;
-    if (game.root===el.screen) stopGame();
     removeEventListener("resize", resize);
     el.modal.hidden = true; el.modal.innerHTML = ""; document.body.style.overflow = "";
     if (opener && opener.focus) opener.focus();
@@ -1576,10 +1551,8 @@ document.addEventListener("click", e => {
   else if (a==="madd"){ addToCart(modalId,modalQty); toast(`✅ ${modalQty} x ${find(modalId).nombre} agregado`); closeModal(); }
   else if (a==="close-modal"){ if(e.target===b) closeModal(); }
   else if (a==="pack"){ const k=PACKS[b.dataset.i]; k.items.forEach(i=>cart[i]=(cart[i]||0)+1); save(); renderCart(); openCart(); toast(`✅ ${k.nombre} agregado con 20% de descuento`); }
-  else if (a==="plan"){ if(!cart[PLAN.id]) addToCart(PLAN.id,1); openCart(); toast("✅ Plan Connect Pro agregado"); }
+  else if (a==="plan"){ if(!cart[PLAN.id]) addToCart(PLAN.id,1); openCart(); toast("✅ Plan Web agregado"); }
   else if (a==="tab") renderPhone(b.dataset.t, b.closest(".screen").parentElement);
-  else if (a==="start") startGame(b.closest(".screen").parentElement);
-  else if (a==="hit"){ if(game.on && game.root.contains(b) && +b.dataset.i===game.pos){ game.score++; gq(".gS").textContent=game.score; clearInterval(game.mv); moveC(); game.mv=setInterval(moveC,750); } }
   else if (a==="to-form") setStep("form");
   else if (a==="to-cart") setStep("cart");
   else if (a==="to-review"){ if(validate()) setStep("review"); }
@@ -1633,15 +1606,13 @@ function simPintar(k,animar){
 document.addEventListener("click",e=>{ const b=e.target.closest('[data-act="sim"]'); if(b) simPintar(b.dataset.d,true); });
 simPintar("wa",false);
 $("#year").textContent = new Date().getFullYear();
-renderGrid(); renderPacks(); renderCart(); renderPhone("menu");
+renderGrid(); renderPacks(); renderCart();
 if ("IntersectionObserver" in window){
   const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.12});
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-  // oculta el botón flotante mientras se usa la demo del celular (para que no tape el juego)
-  // el botón flotante de WhatsApp no tapa la demo del celular ni la portada (aparece al bajar)
-  const fw={demo:false,hero:false,sim:false}, aplicarFw=()=>$(".float-wa").classList.toggle("hide", fw.demo || fw.hero || (fw.sim && innerWidth<=760));
+  // el botón flotante de WhatsApp no tapa la portada ni la simulación (aparece al bajar)
+  const fw={hero:false,sim:false}, aplicarFw=()=>$(".float-wa").classList.toggle("hide", fw.hero || (fw.sim && innerWidth<=760));
   new IntersectionObserver(es => { fw.sim=es[0].isIntersecting; aplicarFw(); }, {threshold:0}).observe($(".sim-dest"));
-  new IntersectionObserver(es => { fw.demo=es[0].isIntersecting; aplicarFw(); }, {threshold:.35}).observe($(".phone"));
   new IntersectionObserver(es => { fw.hero=es[0].isIntersecting; aplicarFw(); }, {threshold:0}).observe($(".hero-ctas"));
   addEventListener("resize", aplicarFw);
 } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
