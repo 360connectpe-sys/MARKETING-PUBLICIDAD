@@ -55,6 +55,7 @@ h3{font-size:18px;font-weight:600;line-height:1.3}
 section{padding:88px 0}
 .sec-h{max-width:660px;margin-bottom:38px}
 .sec-h p{font-size:17px;color:var(--muted);margin-top:10px}
+.ver-cat{color:#0a4dc0;font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .split-h{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
 .split-h>div:first-child{max-width:600px}
 .fine{font-size:13px;color:var(--muted);line-height:1.55}
@@ -673,7 +674,7 @@ body.menu-open .float-wa,body.menu-open .orderbar{display:none}
   <div class="wrap">
     <div class="sec-h split-h">
       <div><h2>Elige tu placa</h2>
-      <p>Todas funcionan acercando el celular (NFC) o escaneando el código QR. Tus clientes no instalan nada.</p></div>
+      <p>Todas funcionan acercando el celular (NFC) o escaneando el código QR. Tus clientes no instalan nada. <a class="ver-cat" href="catalogo.html">Ver el catálogo completo</a></p></div>
       <div class="filters" role="group" aria-label="Filtrar placas">
         <button class="filter active" data-act="filter" data-f="all">Todas</button>
         <button class="filter" data-act="filter" data-f="google">Reseñas de Google</button>
@@ -900,6 +901,7 @@ body.menu-open .float-wa,body.menu-open .orderbar{display:none}
       <ul>
         <li><a href="#productos">Placas NFC + QR</a></li>
         <li><a href="#packs">Packs</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
         <li><a href="#qr-dinamicos">QR dinámicos</a></li>
         <li><a href="#plan-web">Web y catálogos</a></li>
         <li><a href="https://360connectpe.lat/app/">Mi cuenta</a></li>
@@ -1493,6 +1495,8 @@ document.addEventListener("click",e=>{ const b=e.target.closest('[data-act="sim"
 simPintar("wa",false);
 $("#year").textContent = new Date().getFullYear();
 renderGrid(); renderPacks(); renderCart();
+// enlace directo a un producto: /?p=tiktok
+{ const id = new URLSearchParams(location.search).get("p"); if (PRODUCTOS.some(x => x.id===id)) openModal(id); }
 
 /* ---------- Portada: cambia la placa junto a Connecti ---------- */
 (function(){
